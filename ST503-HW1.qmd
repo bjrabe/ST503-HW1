@@ -1,0 +1,73 @@
+---
+title: "ST503-HW1"
+format: html
+editor: visual
+editor_options: 
+  chunk_output_type: console
+code-overflow: wrap
+---
+
+## Problem 1
+
+First we load the `faraway` package so we have access to the required data set.
+
+```{r}
+library(faraway)
+```
+
+Next we view the structure of the data set and the first few rows of the data frame.
+
+```{r}
+str(teengamb)
+head(teengamb)
+```
+
+Now we fit a regression model with the expenditure on gambling as the response and the sex, status, income, and verbal score as predictors. We present the output and its summary.
+
+```{r}
+gamb_fit <- lm(gamble ~., data = teengamb)
+gamb_fit
+gamb_fit |> summary()
+```
+
+### (a)
+
+The percentage of variation in the response that is explained by the predictors is given by the R-squared value. We see from above that this is 0.5267. We could also compute it ourselves.
+
+```{r}
+
+```
+
+### (b)
+
+### (c)
+
+### (d)
+
+### (e)
+
+### (f)
+
+Our model has the following form:
+
+$$\hat{gamble} = \hat{\beta_0} + \hat{\beta_1}\cdot(sex) + \hat{\beta_2}\cdot(status) + \hat{\beta_3}\cdot(income) + \hat{\beta_4}\cdot(verbal)$$
+
+Since the sex variable takes a value of 0 for males and 1 for females (from the `teengamb` help documentation), the difference in predicted expenditure on gambling for a male compared to a female, with all other predictors held constant, is given by
+
+
+$$\widehat{gamble_{male}} - \widehat{gamble_{female}}$$
+$$= \hat{\beta_0} + \hat{\beta_1}\cdot(0) + \hat{\beta_2}\cdot(status) + \hat{\beta_3}\cdot(income) + \hat{\beta_4}\cdot(verbal)$$
+$$- \hat{\beta_0} - \hat{\beta_1}\cdot(1) - \hat{\beta_2}\cdot(status) - \hat{\beta_3}\cdot(income) - \hat{\beta_4}\cdot(verbal)$$
+$$= \hat{\beta_1}\cdot(0) - \hat{\beta_1}\cdot(1)$$
+$$= -\hat{\beta_1}$$
+$$= -(-22.11833)$$
+$$= 22.11833$$
+
+
+## Problem 2
+
+## Problem 3
+
+## Problem 4
+
+## Problem 5

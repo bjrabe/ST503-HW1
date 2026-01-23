@@ -197,38 +197,265 @@ F-statistic: 11.69 on 4 and 42 DF,  p-value: 1.815e-06</code></pre>
 <section id="a" class="level3">
 <h3 class="anchored" data-anchor-id="a">(a)</h3>
 <p>The percentage of variation in the response that is explained by the predictors is given by the R-squared value. We see from above that this is 0.5267. We could also compute it ourselves.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>SSR <span class="ot">&lt;-</span> <span class="fu">sum</span>((gamb_fit<span class="sc">$</span>fitted.values <span class="sc">-</span> <span class="fu">mean</span>(teengamb<span class="sc">$</span>gamble))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>SST <span class="ot">&lt;-</span> <span class="fu">sum</span>((teengamb<span class="sc">$</span>gamble <span class="sc">-</span> <span class="fu">mean</span>(teengamb<span class="sc">$</span>gamble))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>R_squared <span class="ot">&lt;-</span> SSR<span class="sc">/</span>SST</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>R_squared</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5267234</code></pre>
+</div>
+</div>
 </section>
 <section id="b" class="level3">
 <h3 class="anchored" data-anchor-id="b">(b)</h3>
+<p>Here we find the observation with the largest (positive) residual and give its case number.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>gamb_fit<span class="sc">$</span>residuals[gamb_fit<span class="sc">$</span>residuals <span class="sc">==</span> <span class="fu">max</span>(gamb_fit<span class="sc">$</span>residuals)]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      24 
+94.25222 </code></pre>
+</div>
+</div>
+<p>We see that the observation with the largest residual is case number 24.</p>
 </section>
 <section id="c" class="level3">
 <h3 class="anchored" data-anchor-id="c">(c)</h3>
+<p>We compute the mean and median of the residuals.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(gamb_fit<span class="sc">$</span>residuals)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.556914e-16</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(gamb_fit<span class="sc">$</span>residuals)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.451392</code></pre>
+</div>
+</div>
 </section>
 <section id="d" class="level3">
 <h3 class="anchored" data-anchor-id="d">(d)</h3>
+<p>We compute the correlation of the residuals with the fitted values.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(gamb_fit<span class="sc">$</span>residuals, gamb_fit<span class="sc">$</span>fitted.values)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -6.215823e-17</code></pre>
+</div>
+</div>
 </section>
 <section id="e" class="level3">
 <h3 class="anchored" data-anchor-id="e">(e)</h3>
+<p>We compute the correlation of the residuals with the income.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(gamb_fit<span class="sc">$</span>residuals, teengamb<span class="sc">$</span>income)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.247058e-17</code></pre>
+</div>
+</div>
 </section>
 <section id="f" class="level3">
 <h3 class="anchored" data-anchor-id="f">(f)</h3>
 <p>Our model has the following form:</p>
-<p><span class="math display">\[\hat{gamble} = \hat{\beta_0} + \hat{\beta_1}\cdot(sex) + \hat{\beta_2}\cdot(status) + \hat{\beta_3}\cdot(income) + \hat{\beta_4}\cdot(verbal)\]</span></p>
+<p><span class="math display">\[\widehat{gamble} = \hat{\beta_0} + \hat{\beta_1}\cdot(sex) + \hat{\beta_2}\cdot(status) + \hat{\beta_3}\cdot(income) + \hat{\beta_4}\cdot(verbal)\]</span></p>
 <p>Since the sex variable takes a value of 0 for males and 1 for females (from the <code>teengamb</code> help documentation), the difference in predicted expenditure on gambling for a male compared to a female, with all other predictors held constant, is given by</p>
-<p><span class="math display">\[\widehat{gamble_{male}} - \widehat{gamble_{female}}\]</span> <span class="math display">\[= \hat{\beta_0} + \hat{\beta_1}\cdot(0) + \hat{\beta_2}\cdot(status) + \hat{\beta_3}\cdot(income) + \hat{\beta_4}\cdot(verbal)\]</span> <span class="math display">\[- \hat{\beta_0} - \hat{\beta_1}\cdot(1) - \hat{\beta_2}\cdot(status) - \hat{\beta_3}\cdot(income) - \hat{\beta_4}\cdot(verbal)\]</span> <span class="math display">\[= \hat{\beta_1}\cdot(0) - \hat{\beta_1}\cdot(1)\]</span> <span class="math display">\[= -\hat{\beta_1}\]</span> <span class="math display">\[= -(-22.11833)\]</span> <span class="math display">\[= 22.11833\]</span></p>
+<p><span class="math display">\[\widehat{gamble_{male}} - \widehat{gamble_{female}}\]</span> <span class="math display">\[= \hat{\beta_0} + \hat{\beta_1}\cdot(0) + \hat{\beta_2}\cdot(status) + \hat{\beta_3}\cdot(income) + \hat{\beta_4}\cdot(verbal)\]</span> <span class="math display">\[- \hat{\beta_0} - \hat{\beta_1}\cdot(1) - \hat{\beta_2}\cdot(status) - \hat{\beta_3}\cdot(income) - \hat{\beta_4}\cdot(verbal)\]</span> <span class="math display">\[= \hat{\beta_1}\cdot(0) - \hat{\beta_1}\cdot(1)\]</span> <span class="math display">\[= -\hat{\beta_1}\]</span> <span class="math display">\[= -(-22.11833)\]</span> <span class="math display">\[= 22.11833\]</span> That is, we expect males to spend, on average, an extra 22.12 pounds per year on gambling compared with females, all other predictors being equal.</p>
 </section>
 </section>
 <section id="problem-2" class="level2">
 <h2 class="anchored" data-anchor-id="problem-2">Problem 2</h2>
+<p>We use the <code>prostate</code> data set. First we view its structure and the first few rows of the data frame.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(prostate)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   97 obs. of  9 variables:
+ $ lcavol : num  -0.58 -0.994 -0.511 -1.204 0.751 ...
+ $ lweight: num  2.77 3.32 2.69 3.28 3.43 ...
+ $ age    : int  50 58 74 58 62 50 64 58 47 63 ...
+ $ lbph   : num  -1.39 -1.39 -1.39 -1.39 -1.39 ...
+ $ svi    : int  0 0 0 0 0 0 0 0 0 0 ...
+ $ lcp    : num  -1.39 -1.39 -1.39 -1.39 -1.39 ...
+ $ gleason: int  6 6 7 6 6 6 6 6 6 6 ...
+ $ pgg45  : int  0 0 20 0 0 0 0 0 0 0 ...
+ $ lpsa   : num  -0.431 -0.163 -0.163 -0.163 0.372 ...</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(prostate)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      lcavol lweight age      lbph svi      lcp gleason pgg45     lpsa
+1 -0.5798185  2.7695  50 -1.386294   0 -1.38629       6     0 -0.43078
+2 -0.9942523  3.3196  58 -1.386294   0 -1.38629       6     0 -0.16252
+3 -0.5108256  2.6912  74 -1.386294   0 -1.38629       7    20 -0.16252
+4 -1.2039728  3.2828  58 -1.386294   0 -1.38629       6     0 -0.16252
+5  0.7514161  3.4324  62 -1.386294   0 -1.38629       6     0  0.37156
+6 -1.0498221  3.2288  50 -1.386294   0 -1.38629       6     0  0.76547</code></pre>
+</div>
+</div>
+<p>First we fit a model with <code>lpsa</code> as the response and <code>lcavol</code> as the predictor.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>lm_fit1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(lpsa <span class="sc">~</span> lcavol, <span class="at">data =</span> prostate)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>lm_fit1 <span class="sc">|&gt;</span> <span class="fu">summary</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = lpsa ~ lcavol, data = prostate)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1.67625 -0.41648  0.09859  0.50709  1.89673 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  1.50730    0.12194   12.36   &lt;2e-16 ***
+lcavol       0.71932    0.06819   10.55   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.7875 on 95 degrees of freedom
+Multiple R-squared:  0.5394,    Adjusted R-squared:  0.5346 
+F-statistic: 111.3 on 1 and 95 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>This model has a residual standard error of 0.7875 and an R squared value of 0.5394.</p>
+<p>Now we add <code>lweight</code>, <code>svi</code>, <code>lbph</code>, <code>age</code>, <code>lcp</code>, <code>pgg45</code> and <code>gleason</code> to the model one at a time. We will assemble the residual standard errors and R squared values of each model into vectors <code>RSE</code> and <code>RSq</code>, respectively.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>lm_fit2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(lpsa <span class="sc">~</span> lcavol <span class="sc">+</span> lweight, <span class="at">data =</span> prostate)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>lm_fit3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(lpsa <span class="sc">~</span> lcavol <span class="sc">+</span> lweight <span class="sc">+</span> svi, <span class="at">data =</span> prostate)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>lm_fit4 <span class="ot">&lt;-</span> <span class="fu">lm</span>(lpsa <span class="sc">~</span> lcavol <span class="sc">+</span> lweight <span class="sc">+</span> svi <span class="sc">+</span> lbph, <span class="at">data =</span> prostate)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>lm_fit5 <span class="ot">&lt;-</span> <span class="fu">lm</span>(lpsa <span class="sc">~</span> lcavol <span class="sc">+</span> lweight <span class="sc">+</span> svi <span class="sc">+</span> lbph <span class="sc">+</span> age, <span class="at">data =</span> prostate)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>lm_fit6 <span class="ot">&lt;-</span> <span class="fu">lm</span>(lpsa <span class="sc">~</span> lcavol <span class="sc">+</span> lweight <span class="sc">+</span> svi <span class="sc">+</span> lbph <span class="sc">+</span> age <span class="sc">+</span> lcp, <span class="at">data =</span> prostate)</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>lm_fit7 <span class="ot">&lt;-</span> <span class="fu">lm</span>(lpsa <span class="sc">~</span> lcavol <span class="sc">+</span> lweight <span class="sc">+</span> svi <span class="sc">+</span> lbph <span class="sc">+</span> age <span class="sc">+</span> lcp <span class="sc">+</span> pgg45, <span class="at">data =</span> prostate)</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>lm_fit8 <span class="ot">&lt;-</span> <span class="fu">lm</span>(lpsa <span class="sc">~</span> lcavol <span class="sc">+</span> lweight <span class="sc">+</span> svi <span class="sc">+</span> lbph <span class="sc">+</span> age <span class="sc">+</span> lcp <span class="sc">+</span> pgg45 <span class="sc">+</span> gleason, <span class="at">data =</span> prostate)</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>RSE <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">summary</span>(lm_fit1)<span class="sc">$</span>sigma,</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit2)<span class="sc">$</span>sigma,</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit3)<span class="sc">$</span>sigma,</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit4)<span class="sc">$</span>sigma,</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit5)<span class="sc">$</span>sigma,</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit6)<span class="sc">$</span>sigma,</span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit7)<span class="sc">$</span>sigma,</span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit8)<span class="sc">$</span>sigma)</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>RSq <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">summary</span>(lm_fit1)<span class="sc">$</span>r.squared,</span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit2)<span class="sc">$</span>r.squared,</span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit3)<span class="sc">$</span>r.squared,</span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit4)<span class="sc">$</span>r.squared,</span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit5)<span class="sc">$</span>r.squared,</span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit6)<span class="sc">$</span>r.squared,</span>
+<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit7)<span class="sc">$</span>r.squared,</span>
+<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a>         <span class="fu">summary</span>(lm_fit8)<span class="sc">$</span>r.squared)</span>
+<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>RSE</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7874994 0.7506469 0.7168094 0.7108232 0.7073054 0.7102135 0.7047533
+[8] 0.7084155</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>RSq</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5394319 0.5859345 0.6264403 0.6366035 0.6441024 0.6451130 0.6544317
+[8] 0.6547541</code></pre>
+</div>
+</div>
+<p>Now <code>RSE</code> and <code>RSq</code> contain element-wise the residual standard errors and R squared values for each successive model, respectively.</p>
+<p>Finally we plot the trends in the residual standard errors and R squared values.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(RSE)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ST503-HW1_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(RSq)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ST503-HW1_files/figure-html/unnamed-chunk-12-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>We see from the plots that as variables are added to the model, residual standard error trends down and R squared trends up.</p>
 </section>
 <section id="problem-3" class="level2">
 <h2 class="anchored" data-anchor-id="problem-3">Problem 3</h2>
+<p>Before fitting any models, we view the structure of the data set and the first few rows of the data frame.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(cheddar)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   30 obs. of  4 variables:
+ $ taste : num  12.3 20.9 39 47.9 5.6 25.9 37.3 21.9 18.1 21 ...
+ $ Acetic: num  4.54 5.16 5.37 5.76 4.66 ...
+ $ H2S   : num  3.13 5.04 5.44 7.5 3.81 ...
+ $ Lactic: num  0.86 1.53 1.57 1.81 0.99 1.09 1.29 1.78 1.29 1.58 ...</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cheddar)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  taste Acetic   H2S Lactic
+1  12.3  4.543 3.135   0.86
+2  20.9  5.159 5.043   1.53
+3  39.0  5.366 5.438   1.57
+4  47.9  5.759 7.496   1.81
+5   5.6  4.663 3.807   0.99
+6  25.9  5.697 7.601   1.09</code></pre>
+</div>
+</div>
+<section id="a-1" class="level3">
+<h3 class="anchored" data-anchor-id="a-1">(a)</h3>
+<p>We fit a regression model with taste as the response and the three chemical contents as predictors.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>cheese_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(taste <span class="sc">~</span>., <span class="at">data =</span> cheddar)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Then we report the values of the coefficients.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>cheese_fit</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = taste ~ ., data = cheddar)
+
+Coefficients:
+(Intercept)       Acetic          H2S       Lactic  
+   -28.8768       0.3277       3.9118      19.6705  </code></pre>
+</div>
+</div>
 </section>
-<section id="problem-4" class="level2">
-<h2 class="anchored" data-anchor-id="problem-4">Problem 4</h2>
+<section id="b-1" class="level3">
+<h3 class="anchored" data-anchor-id="b-1">(b)</h3>
+<p>Now we compute the correlation between the fitted values and the response and square it.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(cheese_fit<span class="sc">$</span>fitted.values, cheddar<span class="sc">$</span>taste)<span class="sc">^</span><span class="dv">2</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6517747</code></pre>
+</div>
+</div>
+<p>To see where this value appears in the regression output, we view the summary of the model.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>cheese_fit <span class="sc">|&gt;</span> <span class="fu">summary</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = taste ~ ., data = cheddar)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-17.390  -6.612  -1.009   4.908  25.449 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)   
+(Intercept) -28.8768    19.7354  -1.463  0.15540   
+Acetic        0.3277     4.4598   0.073  0.94198   
+H2S           3.9118     1.2484   3.133  0.00425 **
+Lactic       19.6705     8.6291   2.280  0.03108 * 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 10.13 on 26 degrees of freedom
+Multiple R-squared:  0.6518,    Adjusted R-squared:  0.6116 
+F-statistic: 16.22 on 3 and 26 DF,  p-value: 3.81e-06</code></pre>
+</div>
+</div>
+<p>We see that the square of the correlation between the fitted values and the response is equal to the R squared value!</p>
 </section>
-<section id="problem-5" class="level2">
-<h2 class="anchored" data-anchor-id="problem-5">Problem 5</h2>
 </section>
 
 </main>

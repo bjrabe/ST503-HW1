@@ -31,26 +31,50 @@ gamb_fit |> summary()
 ```
 
 ### (a)
-
 The percentage of variation in the response that is explained by the predictors is given by the R-squared value. We see from above that this is 0.5267. We could also compute it ourselves.
 
 ```{r}
-
+SSR <- sum((gamb_fit$fitted.values - mean(teengamb$gamble))^2)
+SST <- sum((teengamb$gamble - mean(teengamb$gamble))^2)
+R_squared <- SSR/SST
+R_squared
 ```
 
 ### (b)
+Here we find the observation with the largest (positive) residual and give its case number.
+
+```{r}
+gamb_fit$residuals[gamb_fit$residuals == max(gamb_fit$residuals)]
+```
+
+We see that the observation with the largest residual is case number 24. 
 
 ### (c)
+We compute the mean and median of the residuals.
+
+```{r}
+mean(gamb_fit$residuals)
+median(gamb_fit$residuals)
+```
 
 ### (d)
+We compute the correlation of the residuals with the fitted values.
+
+```{r}
+cor(gamb_fit$residuals, gamb_fit$fitted.values)
+```
 
 ### (e)
+We compute the correlation of the residuals with the income.
+
+```{r}
+cor(gamb_fit$residuals, teengamb$income)
+```
 
 ### (f)
-
 Our model has the following form:
 
-$$\hat{gamble} = \hat{\beta_0} + \hat{\beta_1}\cdot(sex) + \hat{\beta_2}\cdot(status) + \hat{\beta_3}\cdot(income) + \hat{\beta_4}\cdot(verbal)$$
+$$\widehat{gamble} = \hat{\beta_0} + \hat{\beta_1}\cdot(sex) + \hat{\beta_2}\cdot(status) + \hat{\beta_3}\cdot(income) + \hat{\beta_4}\cdot(verbal)$$
 
 Since the sex variable takes a value of 0 for males and 1 for females (from the `teengamb` help documentation), the difference in predicted expenditure on gambling for a male compared to a female, with all other predictors held constant, is given by
 
@@ -62,12 +86,106 @@ $$= \hat{\beta_1}\cdot(0) - \hat{\beta_1}\cdot(1)$$
 $$= -\hat{\beta_1}$$
 $$= -(-22.11833)$$
 $$= 22.11833$$
+That is, we expect males to spend, on average, an extra 22.12 pounds per year on gambling compared with females, all other predictors being equal. 
 
 
 ## Problem 2
+We use the `prostate` data set. First we view its structure and the first few rows of the data frame.
+
+```{r}
+str(prostate)
+head(prostate)
+```
+
+First we fit a model with `lpsa` as the response and `lcavol` as the predictor.
+
+```{r}
+lm_fit1 <- lm(lpsa ~ lcavol, data = prostate)
+lm_fit1 |> summary()
+```
+
+This model has a residual standard error of 0.7875 and an R squared value of 0.5394.
+
+Now we add `lweight`, `svi`, `lbph`, `age`, `lcp`, `pgg45` and `gleason` to the model one at a time. We will assemble the residual standard errors and R squared values of each model into vectors `RSE` and `RSq`, respectively.
+
+```{r}
+lm_fit2 <- lm(lpsa ~ lcavol + lweight, data = prostate)
+lm_fit3 <- lm(lpsa ~ lcavol + lweight + svi, data = prostate)
+lm_fit4 <- lm(lpsa ~ lcavol + lweight + svi + lbph, data = prostate)
+lm_fit5 <- lm(lpsa ~ lcavol + lweight + svi + lbph + age, data = prostate)
+lm_fit6 <- lm(lpsa ~ lcavol + lweight + svi + lbph + age + lcp, data = prostate)
+lm_fit7 <- lm(lpsa ~ lcavol + lweight + svi + lbph + age + lcp + pgg45, data = prostate)
+lm_fit8 <- lm(lpsa ~ lcavol + lweight + svi + lbph + age + lcp + pgg45 + gleason, data = prostate)
+
+RSE <- c(summary(lm_fit1)$sigma,
+         summary(lm_fit2)$sigma,
+         summary(lm_fit3)$sigma,
+         summary(lm_fit4)$sigma,
+         summary(lm_fit5)$sigma,
+         summary(lm_fit6)$sigma,
+         summary(lm_fit7)$sigma,
+         summary(lm_fit8)$sigma)
+
+RSq <- c(summary(lm_fit1)$r.squared,
+         summary(lm_fit2)$r.squared,
+         summary(lm_fit3)$r.squared,
+         summary(lm_fit4)$r.squared,
+         summary(lm_fit5)$r.squared,
+         summary(lm_fit6)$r.squared,
+         summary(lm_fit7)$r.squared,
+         summary(lm_fit8)$r.squared)
+
+RSE
+RSq
+```
+
+Now `RSE` and `RSq` contain element-wise the residual standard errors and R squared values for each successive model, respectively.
+
+Finally we plot the trends in the residual standard errors and R squared values.
+
+```{r}
+plot(RSE)
+plot(RSq)
+```
+
+We see from the plots that as variables are added to the model, residual standard error trends down and R squared trends up.
+
 
 ## Problem 3
+Before fitting any models, we view the structure of the data set and the first few rows of the data frame.
 
-## Problem 4
+```{r}
+str(cheddar)
+head(cheddar)
+```
 
-## Problem 5
+### (a)
+We fit a regression model with taste as the response and the three chemical contents as predictors. 
+
+```{r}
+cheese_fit <- lm(taste ~., data = cheddar)
+```
+
+Then we report the values of the coefficients.
+
+```{r}
+cheese_fit
+```
+
+### (b)
+Now we compute the correlation between the fitted values and the response and square it.
+
+```{r}
+cor(cheese_fit$fitted.values, cheddar$taste)^2
+```
+
+To see where this value appears in the regression output, we view the summary of the model.
+
+```{r}
+cheese_fit |> summary()
+```
+
+We see that the square of the correlation between the fitted values and the response is equal to the R squared value!
+
+
+
